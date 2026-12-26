@@ -1705,7 +1705,7 @@ async function _fetchAndRender(lang){
   async function runOne(task){
     try {
       const resp = await fetchWithTimeout(
-        `https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${dateKey}&l=${task.id}`,
+        `https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${dateKey}&l=${task.id}`,
         {}, 6000
       );
       if (!resp.ok) return;
@@ -1769,6 +1769,7 @@ function _renderMatches(lang){
       );
     }
     if (!filtered.length) return;
+    filtered = filtered.slice(0, 3); // حد أقصى ثلاث مباريات من كل دوري
 
     totalShown += filtered.length;
 
@@ -1951,7 +1952,7 @@ async function _loadStandings(lang){
   let rows = [];
   try {
     const resp = await fetchWithTimeout(
-      `https://www.thesportsdb.com/api/v1/json/3/lookuptable.php?l=${id}&s=${season}`, {}, 7000);
+      `https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=${id}&s=${season}`, {}, 7000);
     if (resp.ok){
       const data = await resp.json();
       rows = (data && (data.table || data.lookuptable)) || [];
@@ -1962,7 +1963,7 @@ async function _loadStandings(lang){
     const py = parseInt(season.split("-")[0]) - 1;
     try {
       const r2 = await fetchWithTimeout(
-        `https://www.thesportsdb.com/api/v1/json/3/lookuptable.php?l=${id}&s=${py}-${py+1}`, {}, 7000);
+        `https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=${id}&s=${py}-${py+1}`, {}, 7000);
       if (r2.ok){
         const d2 = await r2.json();
         rows = (d2 && (d2.table || d2.lookuptable)) || [];
@@ -2158,7 +2159,7 @@ async function fetchGoalsTicker(lang, el){
   for (const [id, theSportsDbId] of Object.entries(leagueIdMap)) {
     try {
       const resp = await fetchWithTimeout(
-        `https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${today}&l=${theSportsDbId}`,
+        `https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${today}&l=${theSportsDbId}`,
         {}, 4000
       );
       if (resp.ok) {
@@ -2180,7 +2181,7 @@ async function fetchGoalsTicker(lang, el){
   // Also try international matches
   try {
     const resp = await fetchWithTimeout(
-      `https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d=${today}&s=Soccer`,
+      `https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${today}&s=Soccer`,
       {}, 4000
     );
     if (resp.ok) {
