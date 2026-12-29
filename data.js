@@ -269,7 +269,9 @@ const RSS_FEEDS = {
       // FIX (التقنية العربية كانت تعرض سياسة/أخبار عالم): حُذفت تغذية
       // youm7/319 لأنها تُرجع عناوين سياسية عامة، وتغذية aletihad
       // لأنها صارت 404؛ المتبقّي مواقع تقنية عربية خالصة.
-      "https://arabic.euronews.com/rss?level=vertical&name=next"
+      "https://arabic.euronews.com/rss?level=vertical&name=next",
+      "https://www.menatech.net/feed",
+      "https://www.arageek.com/feed"
     ],
     health: [
       "https://arabic.euronews.com/rss?level=vertical&name=health",
@@ -278,7 +280,8 @@ const RSS_FEEDS = {
       "https://www.thaqafnafsak.com/feed",
       // مصادر إضافية من الموقع القديم (طب/صحة)
       "https://www.webteb.com/feed",
-      "https://www.albawaba.com/rss/ar-health"
+      "https://www.albawaba.com/rss/ar-health",
+      "https://www.sehatok.com/feed"
     ],
     cars: [
       "https://www.arabgt.com/feed/",
