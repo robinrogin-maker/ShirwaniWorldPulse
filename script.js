@@ -3974,6 +3974,9 @@ function renderCategoryPage(lang){
     window.currentSportSub = "news";
   }
 
+  const worldSubNav = document.getElementById("worldSubNav");
+  if (worldSubNav) worldSubNav.style.display = (catId === "world") ? "" : "none";
+  if (catId !== "world") window.currentWorldSub = "news";
   const grid = document.getElementById("catNewsGrid");
   // FIX (الخلط/الاختفاء): تُفرَّغ الشبكة ويُحذف المُرقّم قبل رسم أي قسم جديد.
   resetNewsGrid(grid);
@@ -3982,7 +3985,9 @@ function renderCategoryPage(lang){
   // FIX (الأبراج): أخبار قسم الأبراج تأخذ تنسيقاً أصغر بعرض ٰ٧٠٪ تحت الخط الذهبي.
   grid.classList.toggle("horoscope-news", catId === "horoscope");
   // When sport sub is "matches", hide the news grid
-  if (catId === "sport" && window.currentSportSub === "matches") {
+  if (catId === "world" && window.currentWorldSub === "articles") {
+    grid.style.display = "none"; renderArticles();
+  } else if (catId === "sport" && window.currentSportSub === "matches") {
     grid.style.display = "none";
   } else if (catId === "music") {
     // Music category: render song cards with cover images instead of news cards
@@ -4143,3 +4148,19 @@ renderAll(currentLang);
 
 
 renderAll(currentLang);
+
+function renderArticles(){
+  const sec=document.getElementById("articlesSection"); if(!sec) return;
+  sec.style.display="";
+  sec.innerHTML="<h2>خلط المصطلحات وغبن شعوب المنطقة</h2>"+(window.FAYLI_ARTICLES||[]).map(a=>
+    `<article style="margin:24px 0;padding:20px;border:1px solid #ccc;border-radius:12px"><h3>${escapeHtml(a.title)}</h3>`+
+    a.paras.map(p=>`<p style="line-height:1.9">${escapeHtml(p)}</p>`).join("")+"</article>").join("");
+}
+function switchWorldSub(sub){
+  window.currentWorldSub=sub;
+  document.getElementById("worldSubNewsBtn").classList.toggle("active",sub==="news");
+  document.getElementById("worldSubArticlesBtn").classList.toggle("active",sub==="articles");
+  const grid=document.getElementById("catNewsGrid"), sec=document.getElementById("articlesSection");
+  if(sub==="articles"){ grid.style.display="none"; renderArticles(); }
+  else { sec.style.display="none"; grid.style.display=""; renderCategoryPage(currentLang); }
+}
