@@ -324,7 +324,7 @@ function gatewayOrder(){
 }
 const newsCache = new Map();
 // FIX: shorter cache lifetime → news refreshes much faster (90s instead of 5min)
-const LIVE_CACHE_TTL = 90 * 1000;
+const LIVE_CACHE_TTL = 10 * 60 * 1000;
 // FIX: bumped v10 → v11 مع توسيع سلسلة الوسطاء، ليسقط كل زائر ما خزّنه
 // من نتائج ناقصة أيام كانت البوابات معطّلة ويعيد الجلب من جديد.
 // FIX: bumped v11 → v12 مع تسريع الجلب، ليسقط ما خُزّن أثناء الجلب البطيء
@@ -3907,6 +3907,9 @@ function renderHome(lang){
 
   // Goals ticker on homepage
   renderNewsTicker(lang);
+  // Prefetch priority sections in idle time so they open instantly
+  const prefetch=()=>{ ["world","sport","music"].forEach(c=>{ try{ getLiveNews(c, lang, 21); }catch(e){} }); };
+  if (window.requestIdleCallback) requestIdleCallback(prefetch,{timeout:4000}); else setTimeout(prefetch,2000);
 }
 
 // ---- Category-page-only rendering --------------------------------------
