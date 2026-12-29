@@ -427,7 +427,6 @@ const RSS_FEEDS = {
     tech: [
       "https://feber.se/rss/",
       "https://www.svt.se/nyheter/om/teknik/rss.xml",
-      "https://www.expressen.se/rss/ekonomi/tech/",
       "https://computersweden.se/rss",
       "https://www.sweclockers.com/feeds/nyheter"
     ],
