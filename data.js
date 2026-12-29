@@ -173,7 +173,7 @@ const SOURCE_NAMES = {
   // Swedish health
   "doktorn.com": "Doktorn",
   "dn.se": "DN Hälsa",
-  "svt.se": "SVT Hälsa",
+  "svt.se": "SVT",
   "1177.se": "1177 Vårdguiden",
   // Swedish cars
   "auto motor sport se": "Auto Motor & Sport",
