@@ -75,6 +75,12 @@
          فحُذف الزر الثالث ودُمجت تغذياته مع أخبار الرياضة. -->
   </div>
 
+  <div class="wrap sport-sub-nav" id="worldSubNav" style="display:none">
+    <button class="sport-sub-btn active" id="worldSubNewsBtn" onclick="switchWorldSub('news')"><span>أخبار عالمية</span></button>
+    <button class="sport-sub-btn" id="worldSubArticlesBtn" onclick="switchWorldSub('articles')"><span>مقالات</span></button>
+  </div>
+  <section class="wrap" id="articlesSection" style="display:none" dir="rtl"></section>
+
   <!-- ============ ZODIAC GRID (shown on horoscope category) ============ -->
   <!-- FIX (horoscope): the zodiac signs now sit ABOVE the news list so the
        reader picks a sign first, then scrolls to the related news. -->
@@ -157,6 +163,7 @@
 
 <script src="../news-cache.js"></script>
 <script src="../data.js"></script>
+<script src="../articles-data.js"></script>
 <script src="../script.js"></script>
 </body>
 </html>
