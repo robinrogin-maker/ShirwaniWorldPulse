@@ -4152,14 +4152,7 @@ renderAll(currentLang);
 
 renderAll(currentLang);
 
-function renderArticles(){
-  const sec=document.getElementById("articlesSection"); if(!sec) return;
-  sec.style.display="";
-  sec.innerHTML="<h2>خلط المصطلحات وغبن شعوب المنطقة</h2><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px'>"+
-    (window.FAYLI_ARTICLES||[]).map((a,i)=>
-    `<article onclick="openArticle(${i})" style="cursor:pointer;padding:20px;border:1px solid #ccc;border-radius:12px"><h3>${escapeHtml(a.title)}</h3><p style="line-height:1.8">${escapeHtml((a.paras[0]||"").slice(0,160))}...</p><b>اضغط للقراءة</b></article>`).join("")+"</div>"+
-    "<div id='articlePopup' style='display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;overflow:auto;padding:20px'><div style='background:#fff;color:#111;max-width:800px;margin:auto;padding:24px;border-radius:12px' dir='rtl'><button onclick=\"document.getElementById('articlePopup').style.display='none'\">إغلاق ✕</button><div id='articlePopupBody'></div></div></div>";
-}
+"<div id='articlePopup' style='display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;overflow:auto;padding:20px'><div style='background:#1a140d;color:#f0e6d2;max-width:800px;margin:auto;padding:24px;border-radius:12px' dir='rtl'><button onclick=\"document.getElementById('articlePopup').style.display='none'\">إغلاق ✕</button><div id='articlePopupBody'></div></div></div>"
 function openArticle(i){
   const a=(window.FAYLI_ARTICLES||[])[i]; if(!a) return;
   document.getElementById("articlePopupBody").innerHTML="<h2>"+escapeHtml(a.title)+"</h2>"+a.paras.map(p=>`<p style="line-height:1.9">${escapeHtml(p)}</p>`).join("");
