@@ -429,6 +429,7 @@ const RSS_FEEDS = {
       "https://www.svt.se/nyheter/om/teknik/rss.xml",
       "https://computersweden.se/rss",
       "https://www.sweclockers.com/feeds/nyheter"
+      "https://www.dagensteknik.se/rss"
     ],
     // FIX (صور حقيقية + أخبار حديثة): استُبدلت التغذيات التي لا ترفق صوراً،
     // وأُزيلت التغذيات التي تنشر بتواريخ قديمة (تُستبعد من فلتر الحداثة).
