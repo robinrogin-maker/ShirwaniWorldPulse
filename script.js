@@ -3978,6 +3978,7 @@ function renderCategoryPage(lang){
   }
 
   const worldSubNav = document.getElementById("worldSubNav");
+  if (currentLang !== "ar") window.currentWorldSub = "news";
   if (worldSubNav) worldSubNav.style.display = (catId === "world" && currentLang === "ar") ? "" : "none";
   if (catId !== "world") window.currentWorldSub = "news";
   const grid = document.getElementById("catNewsGrid");
