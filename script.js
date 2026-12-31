@@ -4162,8 +4162,9 @@ function renderArticles(){
     "<div id='articlePopup' style='display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;overflow:auto;padding:20px'><div style='background:#1a140d;border:1px solid #c9a227;color:#f0e6d2;max-width:800px;margin:auto;padding:24px;border-radius:12px' dir='rtl'><button onclick=\"document.getElementById('articlePopup').style.display='none'\">إغلاق ✕</button><div id='articlePopupBody'></div></div></div>";
 }
 function openArticle(i){
+  const yt=["XFEBlYs0ODM","eSBSNAK2syM","GTawpvjDKN0","0tq-jABjAU8","n1FolfIHYfs","Vao1hXveROc","d3lJB4x57hk","aKGn7rsI5Bs","UbFeVRuS5GM","ZALb89LKeRM"];
   const a=(window.FAYLI_ARTICLES||[])[i]; if(!a) return;
-  document.getElementById("articlePopupBody").innerHTML="<h2>"+escapeHtml(a.title)+"</h2>"+a.paras.map(p=>`<p style="line-height:1.9">${escapeHtml(p)}</p>`).join("");
+  document.getElementById("articlePopupBody").innerHTML="<h2>"+escapeHtml(a.title)+"</h2>"+a.paras.map(p=>`<p style="line-height:1.9">${escapeHtml(p)}</p>`).join("")+(yt[i]?`<p><a href="https://www.youtube.com/watch?v=${yt[i]}" target="_blank" style="color:#c9a227;font-weight:bold">▶ شاهد الفيلم على يوتيوب</a></p>`:"");
   document.getElementById("articlePopup").style.display="";
 }
 function switchWorldSub(sub){
