@@ -281,7 +281,8 @@ const RSS_FEEDS = {
       // مصادر إضافية من الموقع القديم (طب/صحة)
       "https://www.webteb.com/feed",
       "https://www.albawaba.com/rss/ar-health",
-      "https://www.sehatok.com/feed"
+      "https://www.sehatok.com/feed",
+      "https://arabic.cnn.com/api/v1/rss/science-and-health/rss.xml",
     ],
     cars: [
       "https://www.arabgt.com/feed/",
