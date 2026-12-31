@@ -3988,7 +3988,8 @@ function renderCategoryPage(lang){
   const list = (d.catNews[catId] || []);
   // FIX (الأبراج): أخبار قسم الأبراج تأخذ تنسيقاً أصغر بعرض ٰ٧٠٪ تحت الخط الذهبي.
   grid.classList.toggle("horoscope-news", catId === "horoscope");
-  // When sport sub is "matches", hide the news grid
+  // When sport sub is "matches", hide the news grid 
+   const _as=document.getElementById("articlesSection"); if(_as && !(catId==="world" && window.currentWorldSub==="articles" && currentLang==="ar")) _as.style.display="none";
   if (catId === "world" && window.currentWorldSub === "articles") {
     grid.style.display = "none"; renderArticles();
   } else if (catId === "sport" && window.currentSportSub === "matches") {
