@@ -3978,7 +3978,7 @@ function renderCategoryPage(lang){
   }
 
   const worldSubNav = document.getElementById("worldSubNav");
-  if (worldSubNav) worldSubNav.style.display = (catId === "world") ? "" : "none";
+  if (worldSubNav) worldSubNav.style.display = (catId === "world" && currentLang === "ar") ? "" : "none";
   if (catId !== "world") window.currentWorldSub = "news";
   const grid = document.getElementById("catNewsGrid");
   // FIX (الخلط/الاختفاء): تُفرَّغ الشبكة ويُحذف المُرقّم قبل رسم أي قسم جديد.
