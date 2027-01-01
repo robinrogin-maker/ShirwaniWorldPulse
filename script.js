@@ -283,7 +283,7 @@ const CORSWORKER_ENDPOINT = "https://test.cors.workers.dev/?";
 // ضع رابط الوركر هنا (بصيغة .../?url=) فيصبح أول ما يُجرَّب لكل تغذية،
 // وهو أسرع بكثير لأنه يجلب من السيرفر ويخزّن النتيجة عشر دقائق.
 // إن بقي فارغاً يعمل الموقع كالسابق بالوسطاء المجانية بلا أي خلل.
-const SWP_PROXY_ENDPOINT = "https://shirwani-news-api.robinrogin.workers.dev/?url=";
+const SWP_PROXY_ENDPOINT = "";
 function swpProxyEndpoint(){
   if (SWP_PROXY_ENDPOINT) return SWP_PROXY_ENDPOINT;
   // بديل للتجربة السريعة بلا تعديل الملف: localStorage.setItem("swp-proxy-endpoint", "https://...workers.dev/?url=")
