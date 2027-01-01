@@ -1151,7 +1151,7 @@ function shapeNewsPool(rawItems, catId, lang, limit){
 // أول خبر بعد ثانية أو ثانيتين بدل انتظار كل التغذيات (Promise.all).
 async function getLiveNews(catId, lang, limit=21, onPartial=null, feedTimeout=0){
   const cached=readLiveCache(catId,lang);
-  if (cached && cached.length){
+  if (cached && cached.length >= 21){
     // FIX (إخفاء خبر برقم سري): المخفيّات تُستبعد من الكاش أيضاً،
     // وإلا عادت الأخبار المخفية بعد إعادة تحميل الصفحة.
     const hiddenKeys = getHiddenNews();
