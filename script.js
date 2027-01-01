@@ -303,7 +303,7 @@ const RSS_GATEWAYS = swpProxyEndpoint()
 // بدل التسلسل الكامل، فأول بوابة تُرجع أخباراً هي الفائزة.
 const GATEWAY_TIER_SIZE = 5;
 // FIX (تسريع): مهلة الطلب الواحد ٩ ثوانٍ → ٦ ثوانٍ.
-const GATEWAY_REQ_TIMEOUT = 4000;
+const GATEWAY_REQ_TIMEOUT = 9000;
 // FIX (تسريع): بوابة تفشل مرّتين في هذه الجلسة تُستبعد فوراً (كانت ٥)،
 // والبوابة الناجحة تُحفظ لتُجرّب أولاً في الزيارة القادمة.
 const GATEWAY_MAX_FAILS = 2;
